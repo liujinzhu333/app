@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>紧凑待办事项 - 标题居中</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+            padding: 15px;
+        }
+        
+        .container {
+            width: 300px;
+            height: 500px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background: linear-gradient(to right, #6c5ce7, #a29bfe);
+            color: white;
+            padding: 10px 15px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        
+        .add-todo {
+            display: flex;
+            gap: 6px;
+        }
+        
+        #new-task-title {
+            flex: 1;
+            padding: 6px 10px;
+            border: none;
+            border-radius: 16px;
+            outline: none;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 0.8rem;
+        }
+        
+        #new-task-title::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.8rem;
+        }
+        
+        #add-btn {
+            background: white;
+            color: #6c5ce7;
+            border: none;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+        }
+        
+        #add-btn:hover {
+            transform: scale(1.05);
+        }
+        
+        .todo-list {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+        
+        .todo-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 8px;
+            border-left: 3px solid #a29bfe;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .todo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 5px;
+        }
+        
+        .tag {
+            padding: 2px 6px;
+            border-radius: 6px;
+            font-size: 0.6rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        
+        .work { background: #ffeaa7; color: #e17055; }
+        .personal { background: #dfe6e9; color: #636e72; }
+        .shopping { background: #a29bfe; color: white; }
+        .study { background: #81ecec; color: #00b894; }
+        
+        .status-toggle {
+            cursor: pointer;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 2px 5px;
+            font-size: 0.6rem;
+            background: white;
+            min-width: 55px;
+            text-align: center;
+            flex-shrink: 0;
+        }
+        
+        .pending { border-left: 3px solid #fdcb6e; }
+        .completed { border-left: 3px solid #00b894; }
+        .in-progress { border-left: 3px solid #74b9ff; }
+        
+        /* 修改：标题现在在标签和状态之间 */
+        .title-container {
+            flex: 1;
+            overflow: hidden;
+            min-width: 0; /* 允许文本溢出 */
+        }
+        
+        .todo-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0 5px;
+            border-radius: 2px;
+            transition: background 0.3s;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .todo-title:focus {
+            outline: none;
+            background: #e9ecef;
+            white-space: normal;
+            text-overflow: clip;
+        }
+        
+        .todo-content {
+            font-size: 0.75rem;
+            color: #636e72;
+            margin-bottom: 4px;
+            width: 100%;
+            padding: 2px;
+            resize: none;
+            height: 25px;
+            border: none;
+            background: transparent;
+            font-family: inherit;
+            border-radius: 2px;
+            line-height: 1.3;
+        }
+        
+        .todo-content:focus {
+            outline: none;
+            background: #e9ecef;
+        }
+        
+        .todo-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.6rem;
+            color: #95afc0;
+        }
+        
+        .todo-time {
+            font-style: italic;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 80%;
+        }
+        
+        .delete-btn {
+            background: none;
+            border: none;
+            color: #ff7675;
+            cursor: pointer;
+            font-size: 0.8rem;
+            padding: 0;
+            transition: transform 0.2s;
+        }
+        
+        .tag-selector {
+            display: none;
+            position: absolute;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+            padding: 4px;
+            z-index: 100;
+        }
+        
+        .tag-option {
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            cursor: pointer;
+            font-size: 0.6rem;
+        }
+        
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #b2bec3;
+            text-align: center;
+            padding: 12px;
+        }
+        
+        .empty-state div {
+            font-size: 2rem;
+            margin-bottom: 8px;
+        }
+        
+        .empty-state p {
+            font-size: 0.8rem;
+        }
+        
+        /* 自定义滚动条 */
+        .todo-list::-webkit-scrollbar {
+            width: 4px;
+        }
+        
+        .todo-list::-webkit-scrollbar-thumb {
+            background: #d5d5d5;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>待办事项</h1>
+            <div class="add-todo">
+                <input type="text" id="new-task-title" placeholder="添加新任务...">
+                <button id="add-btn">+</button>
+            </div>
+        </div>
+        
+        <div class="todo-list" id="todo-list">
+            <div class="empty-state">
+                <div>📋</div>
+                <p>点击右上角的 + 添加待办事项</p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="tag-selector" id="tag-selector">
+        <div class="tag-option work">工作</div>
+        <div class="tag-option personal">个人</div>
+        <div class="tag-option shopping">购物</div>
+        <div class="tag-option study">学习</div>
+    </div>
+
+    <script>
+        // 数据结构示例
+        let todos = [
+            {
+                id: Date.now(),
+                tag: '工作',
+                status: 'pending',
+                title: '完成季度报告',
+                content: '准备财务数据和业务进展',
+                time: new Date().toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            },
+            {
+                id: Date.now() + 1,
+                tag: '购物',
+                status: 'completed',
+                title: '购买办公用品',
+                content: '打印纸、墨盒、文件夹',
+                time: '2025-07-29 09:15'
+            },
+            {
+                id: Date.now() + 2,
+                tag: '学习',
+                status: 'in-progress',
+                title: '学习新框架',
+                content: '完成React高级教程第4-6章',
+                time: '2025-07-28 16:45'
+            },
+            {
+                id: Date.now() + 3,
+                tag: '个人',
+                status: 'pending',
+                title: '预约牙医',
+                content: '打电话给诊所预约检查',
+                time: '2025-07-27 11:30'
+            }
+        ];
+        
+        // DOM元素
+        const todoListEl = document.getElementById('todo-list');
+        const newTaskTitleEl = document.getElementById('new-task-title');
+        const addBtn = document.getElementById('add-btn');
+        const tagSelectorEl = document.getElementById('tag-selector');
+        
+        // 初始化渲染
+        renderTodoList();
+        
+        // 渲染待办列表
+        function renderTodoList() {
+            todoListEl.innerHTML = '';
+            
+            if (todos.length === 0) {
+                todoListEl.innerHTML = `
+                    <div class="empty-state">
+                        <div>📋</div>
+                        <p>点击右上角的 + 添加待办事项</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            todos.forEach(todo => {
+                const todoItem = document.createElement('div');
+                todoItem.className = `todo-item ${todo.status}`;
+                todoItem.dataset.id = todo.id;
+                
+                // 修改：标题移到标签和状态之间
+                todoItem.innerHTML = `
+                    <div class="todo-header">
+                        <div class="tag ${getTagClass(todo.tag)}">${todo.tag}</div>
+                        <div class="title-container">
+                            <div class="todo-title" contenteditable="true">${todo.title}</div>
+                        </div>
+                        <div class="status-toggle" data-status="${todo.status}">
+                            ${getStatusText(todo.status)}
+                        </div>
+                    </div>
+                    <textarea class="todo-content">${todo.content}</textarea>
+                    <div class="todo-footer">
+                        <div class="todo-time">${todo.time}</div>
+                        <button class="delete-btn">✕</button>
+                    </div>
+                `;
+                
+                todoListEl.appendChild(todoItem);
+            });
+            
+            attachEventListeners();
+        }
+        
+        // 根据标签获取CSS类
+        function getTagClass(tag) {
+            switch(tag) {
+                case '工作': return 'work';
+                case '个人': return 'personal';
+                case '购物': return 'shopping';
+                case '学习': return 'study';
+                default: return '';
+            }
+        }
+        
+        // 获取状态文本
+        function getStatusText(status) {
+            switch(status) {
+                case 'pending': return '未开始';
+                case 'in-progress': return '进行中';
+                case 'completed': return '已完成';
+                default: return '';
+            }
+        }
+        
+        // 获取下一个状态
+        function getNextStatus(status) {
+            switch(status) {
+                case 'pending': return 'in-progress';
+                case 'in-progress': return 'completed';
+                case 'completed': return 'pending';
+                default: return 'pending';
+            }
+        }
+        
+        // 添加事件监听器
+        function attachEventListeners() {
+            // 添加新待办事项
+            addBtn.addEventListener('click', addTodo);
+            newTaskTitleEl.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') addTodo();
+            });
+            
+            // 为每个待办项添加事件监听
+            document.querySelectorAll('.todo-item').forEach(item => {
+                const id = item.dataset.id;
+                const todo = todos.find(t => t.id == id);
+                
+                // 标签点击事件
+                const tagElement = item.querySelector('.tag');
+                tagElement.addEventListener('click', (e) => {
+                    // 显示标签选择器
+                    tagSelectorEl.style.display = 'block';
+                    tagSelectorEl.style.left = `${e.pageX - 30}px`;
+                    tagSelectorEl.style.top = `${e.pageY + 8}px`;
+                    
+                    // 为每个标签选项添加点击事件
+                    document.querySelectorAll('.tag-option').forEach(option => {
+                        option.onclick = () => {
+                            const newTag = option.textContent;
+                            tagElement.textContent = newTag;
+                            tagElement.className = `tag ${getTagClass(newTag)}`;
+                            updateTodo(id, 'tag', newTag);
+                            tagSelectorEl.style.display = 'none';
+                        };
+                    });
+                });
+                
+                // 状态切换事件
+                const statusToggle = item.querySelector('.status-toggle');
+                statusToggle.addEventListener('click', () => {
+                    const newStatus = getNextStatus(todo.status);
+                    statusToggle.dataset.status = newStatus;
+                    statusToggle.textContent = getStatusText(newStatus);
+                    item.className = `todo-item ${newStatus}`;
+                    updateTodo(id, 'status', newStatus);
+                });
+                
+                // 标题编辑事件
+                const titleElement = item.querySelector('.todo-title');
+                titleElement.addEventListener('input', () => {
+                    titleElement.dataset.edited = 'true';
+                });
+                
+                titleElement.addEventListener('blur', () => {
+                    if (titleElement.dataset.edited === 'true') {
+                        updateTodo(id, 'title', titleElement.textContent);
+                        titleElement.removeAttribute('data-edited');
+                    }
+                });
+                
+                // 内容编辑事件
+                const contentElement = item.querySelector('.todo-content');
+                contentElement.addEventListener('input', () => {
+                    contentElement.dataset.edited = 'true';
+                });
+                
+                contentElement.addEventListener('blur', () => {
+                    if (contentElement.dataset.edited === 'true') {
+                        updateTodo(id, 'content', contentElement.value);
+                        contentElement.removeAttribute('data-edited');
+                    }
+                });
+                
+                // 删除事件
+                const deleteBtn = item.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', () => {
+                    deleteTodo(id);
+                });
+            });
+            
+            // 点击其他地方关闭标签选择器
+            document.addEventListener('click', (e) => {
+                if (!tagSelectorEl.contains(e.target) && !e.target.classList.contains('tag')) {
+                    tagSelectorEl.style.display = 'none';
+                }
+            });
+        }
+        
+        // 添加新待办事项
+        function addTodo() {
+            const title = newTaskTitleEl.value.trim();
+            if (!title) return;
+            
+            const newTodo = {
+                id: Date.now(),
+                tag: '工作',
+                status: 'pending',
+                title: title,
+                content: '点击编辑详细描述...',
+                time: new Date().toLocaleString('zh-CN', {
+                    year: 'numeric',
+                    month: '2-digit',
+                    day: '2-digit',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                })
+            };
+            
+            todos.unshift(newTodo);
+            newTaskTitleEl.value = '';
+            renderTodoList();
+        }
+        
+        // 更新待办事项
+        function updateTodo(id, field, value) {
+            const todo = todos.find(t => t.id == id);
+            if (todo) {
+                todo[field] = value;
+                
+                // 更新时间
+                if (field !== 'time') {
+                    todo.time = new Date().toLocaleString('zh-CN', {
+                        year: 'numeric',
+                        month: '2-digit',
+                        day: '2-digit',
+                        hour: '2-digit',
+                        minute: '2-digit'
+                    });
+                    
+                    // 更新UI中的时间显示
+                    const todoItem = document.querySelector(`.todo-item[data-id="${id}"]`);
+                    if (todoItem) {
+                        todoItem.querySelector('.todo-time').textContent = todo.time;
+                    }
+                }
+            }
+        }
+        
+        // 删除待办事项
+        function deleteTodo(id) {
+            todos = todos.filter(t => t.id != id);
+            renderTodoList();
+        }
+    </script>
+</body>
+</html>

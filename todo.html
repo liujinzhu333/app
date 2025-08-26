@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+  <meta charset="UTF-8">
+  <title>待办列表</title>
+  <style>
+    body { margin:0; padding:0; }
+    .todo-container {
+      width:300px; height:500px; border:1px solid #ccc; overflow:auto; position:relative; background:#fafbfc;
+      font-family: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
+    }
+    .add-btn {
+      position:absolute; top:10px; right:10px; background:#409eff; color:#fff; border:none; border-radius:4px; padding:4px 12px; cursor:pointer;
+    }
+    .filter-bar { margin:40px 10px 10px 10px; display:flex; gap:8px; }
+    .todo-list { list-style:none; padding:0 10px; margin:0; }
+    .todo-item { border-bottom:1px solid #eee; padding:10px 0; background:#fff; margin-bottom:4px; border-radius:4px; box-shadow:0 1px 2px #eee; }
+    .todo-item select, .todo-item input, .todo-item textarea {
+      font-size:14px; margin:2px 0; border-radius:3px; border:1px solid #ddd; padding:2px 4px;
+    }
+    .item-title { width:100%; margin:5px 0; font-weight:bold; }
+    .item-content { width:100%; height:40px; resize:vertical; }
+    .item-priority { color:#f90; margin-left:6px; }
+    .delete-btn { float:right; background:#f56c6c; color:#fff; border:none; border-radius:3px; padding:2px 8px; cursor:pointer; }
+    .item-meta { font-size:12px; color:#888; margin-top:2px; }
+    .pinned { background:#fffbe6; }
+  </style>
+</head>
+<body>
+<div class="todo-container">
+  <button class="add-btn">添加</button>
+  <div class="filter-bar">
+    <select class="filter-tag">
+      <option value="">全部标签</option>
+    </select>
+    <select class="filter-status">
+      <option value="">全部状态</option>
+      <option value="todo">待办</option>
+      <option value="doing">进行中</option>
+      <option value="done">已完成</option>
+    </select>
+  </div>
+  <ul class="todo-list"></ul>
+</div>
+<script>
+// mock 数据
+let todoList = [
+  { id: 1, tag: '工作', status: 'todo', title: '写日报', content: '完成今天的日报', time: '2025-08-04 10:00', priority: '高', deadline: '2025-08-05', creator: '张三', completedAt: '', attachments: [], subTasks: [], remark: '', pinned: false },
+  { id: 2, tag: '生活', status: 'doing', title: '买菜', content: '超市买菜', time: '2025-08-03 18:00', priority: '中', deadline: '2025-08-04', creator: '李四', completedAt: '', attachments: [], subTasks: [], remark: '', pinned: true },
+  { id: 3, tag: '学习', status: 'done', title: '看书', content: '读完一本书', time: '2025-08-01 20:00', priority: '低', deadline: '', creator: '王五', completedAt: '2025-08-02 21:00', attachments: [], subTasks: [], remark: '', pinned: false }
+];
+let tagSet = new Set(todoList.map(t=>t.tag));
+
+function renderTags() {
+  const tagSel = document.querySelector('.filter-tag');
+  tagSel.innerHTML = '<option value="">全部标签</option>' +
+    Array.from(tagSet).map(tag=>`<option value="${tag}">${tag}</option>`).join('');
+}
+
+function renderList() {
+  const ul = document.querySelector('.todo-list');
+  const tag = document.querySelector('.filter-tag').value;
+  const status = document.querySelector('.filter-status').value;
+  let list = todoList.filter(item => {
+    return (!tag || item.tag === tag) && (!status || item.status === status);
+  });
+  // 置顶优先
+  list = list.sort((a,b)=>b.pinned-a.pinned);
+  ul.innerHTML = list.map(item => `
+    <li class="todo-item${item.pinned ? ' pinned' : ''}" data-id="${item.id}">
+      <div>
+        <select class="item-tag">${Array.from(tagSet).map(tag=>`<option${tag===item.tag?' selected':''}>${tag}</option>`).join('')}</select>
+        <select class="item-status">
+          <option value="todo"${item.status==='todo'?' selected':''}>待办</option>
+          <option value="doing"${item.status==='doing'?' selected':''}>进行中</option>
+          <option value="done"${item.status==='done'?' selected':''}>已完成</option>
+        </select>
+        <span class="item-priority" title="优先级">${item.priority==='高'?'⭐⭐':'⭐'}</span>
+        <input type="checkbox" class="item-pinned" title="置顶"${item.pinned?' checked':''} />
+        <button class="delete-btn">删除</button>
+      </div>
+      <input class="item-title" value="${item.title}" />
+      <textarea class="item-content">${item.content}</textarea>
+      <div class="item-meta">
+        <span class="item-time">${item.time}</span>
+        ${item.deadline?`<span class="item-deadline" style="margin-left:10px;">截止: ${item.deadline}</span>`:''}
+        ${item.completedAt?`<span class="item-completedAt" style="margin-left:10px;">完成: ${item.completedAt}</span>`:''}
+      </div>
+    </li>
+  `).join('');
+}
+
+function bindEvents() {
+  document.querySelector('.add-btn').onclick = () => {
+    const now = new Date();
+    const time = now.toISOString().slice(0,16).replace('T',' ');
+    const newId = Math.max(...todoList.map(t=>t.id))+1;
+    const tag = Array.from(tagSet)[0] || '默认';
+    todoList.unshift({ id: newId, tag, status: 'todo', title: '', content: '', time, priority: '中', deadline: '', creator: '', completedAt: '', attachments: [], subTasks: [], remark: '', pinned: false });
+    renderList();
+  };
+  document.querySelector('.filter-tag').onchange = renderList;
+  document.querySelector('.filter-status').onchange = renderList;
+  document.querySelector('.todo-list').onclick = function(e) {
+    const li = e.target.closest('.todo-item');
+    if (!li) return;
+    const id = +li.dataset.id;
+    if (e.target.classList.contains('delete-btn')) {
+      todoList = todoList.filter(t=>t.id!==id);
+      renderList();
+    }
+    if (e.target.classList.contains('item-pinned')) {
+      const item = todoList.find(t=>t.id===id);
+      item.pinned = e.target.checked;
+      renderList();
+    }
+  };
+  document.querySelector('.todo-list').oninput = function(e) {
+    const li = e.target.closest('.todo-item');
+    if (!li) return;
+    const id = +li.dataset.id;
+    const item = todoList.find(t=>t.id===id);
+    if (e.target.classList.contains('item-title')) item.title = e.target.value;
+    if (e.target.classList.contains('item-content')) item.content = e.target.value;
+    if (e.target.classList.contains('item-tag')) {
+      item.tag = e.target.value;
+      tagSet.add(e.target.value);
+      renderTags();
+      renderList();
+    }
+    if (e.target.classList.contains('item-status')) item.status = e.target.value;
+  };
+}
+
+renderTags();
+renderList();
+bindEvents();
+</script>
+</body>
+</html>

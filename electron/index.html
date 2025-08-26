@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electron 多窗口管理系统</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Electron 多窗口管理器</h1>
+      <p class="subtitle">当前窗口ID: <span id="currentWindowId">加载中...</span></p>
+    </header>
+    
+    <div class="card-section">
+      <div class="card">
+        <div class="card-header">
+          <div class="icon">📊</div>
+          <h2 class="card-title">仪表盘</h2>
+        </div>
+        <div class="card-content">
+          <p class="card-desc">创建数据可视化面板，实时监控应用程序的运行状态和性能指标。</p>
+          <div class="btn-group">
+            <button class="btn btn-primary" data-window-type="dashboard">创建窗口</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">
+          <div class="icon">⚙️</div>
+          <h2 class="card-title">设置面板</h2>
+        </div>
+        <div class="card-content">
+          <p class="card-desc">创建应用配置窗口，调整设置选项并实时保存用户偏好。</p>
+          <div class="btn-group">
+            <button class="btn btn-primary" data-window-type="settings">创建窗口</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="card">
+        <div class="card-header">
+          <div class="icon">📝</div>
+          <h2 class="card-title">编辑窗口</h2>
+        </div>
+        <div class="card-content">
+          <p class="card-desc">创建文档编辑窗口，支持富文本编辑，多标签页和自动保存功能。</p>
+          <div class="btn-group">
+            <button class="btn btn-primary" data-window-type="editor">创建窗口</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="controls">
+      <button class="btn btn-success" id="minimizeAllWindows">最小化所有窗口</button>
+      <button class="btn btn-primary" id="restoreAllWindows">恢复所有窗口</button>
+      <button class="btn btn-danger" id="closeAllWindows">关闭所有窗口</button>
+    </div>
+    
+    <div class="broadcast-section">
+      <h3>全局广播通知</h3>
+      <div class="broadcast-controls">
+        <input type="text" id="broadcastMessage" placeholder="输入广播消息...">
+        <button class="btn btn-primary" id="broadcastBtn">广播消息</button>
+      </div>
+    </div>
+    
+    <div id="windowsContainer">
+      <h3 class="window-list-title">活动窗口列表</h3>
+      <div class="window-list" id="windowList">
+        <p class="no-windows">正在加载窗口列表...</p>
+      </div>
+    </div>
+  </div>
+  <div class="">
+    <button class="btn btn-primary"  id="adduser">添加user</button>
+    <button class="btn btn-primary"  id="userList">列表</button>
+  </div>
+
+  <div class="">
+    <button class="btn btn-primary"  id="addObj">新建文件夹</button>
+  </div>
+
+  <script src="./renderer/renderer.js"></script>
+</body>
+</html>

@@ -1,0 +1,846 @@
+[
+  {
+    "keyword": "git",
+    "config": {
+      "copy": "command",
+      "value": "command",
+      "view": "description"
+    },
+    "list": [
+      {
+        "command": "git init",
+        "description": "初始化一个新的 Git 仓库"
+      },
+      {
+        "command": "git clone <repo> [dir]",
+        "description": "克隆远程仓库到本地目录"
+      },
+      {
+        "command": "git add <file|dir|glob>",
+        "description": "添加文件内容到暂存区"
+      },
+      {
+        "command": "git commit -m \"<message>\"",
+        "description": "提交暂存区更改到本地仓库"
+      },
+      {
+        "command": "git status [-s]",
+        "description": "显示工作区状态（-s 显示简短格式）"
+      },
+      {
+        "command": "git diff [<commit>]",
+        "description": "显示工作区与暂存区/提交的差异"
+      },
+      {
+        "command": "git difftool",
+        "description": "使用外部工具比较差异"
+      },
+      {
+        "command": "git reset [<file>]",
+        "description": "重置暂存区（可指定文件）"
+      },
+      {
+        "command": "git reset --hard [<commit>]",
+        "description": "危险操作：重置工作区和暂存区到指定提交"
+      },
+      {
+        "command": "git rm <file>",
+        "description": "从工作区和暂存区删除文件"
+      },
+      {
+        "command": "git mv <old> <new>",
+        "description": "移动或重命名文件"
+      },
+      {
+        "command": "git branch [-a]",
+        "description": "列出分支（-a 显示所有分支）"
+      },
+      {
+        "command": "git branch <name> [<start-point>]",
+        "description": "创建新分支"
+      },
+      {
+        "command": "git branch -d <branch>",
+        "description": "删除已合并的分支"
+      },
+      {
+        "command": "git branch -D <branch>",
+        "description": "强制删除分支（即使未合并）"
+      },
+      {
+        "command": "git branch | grep '<name>'",
+        "description": "查找所有以'name'开头的分支, 批量"
+      },
+      {
+        "command": "git branch | grep '<name>' | xargs git branch -D",
+        "description": "删除所有以'name'开头的分支, 批量删除"
+      },
+      {
+        "command": "git checkout <branch>",
+        "description": "切换到指定分支"
+      },
+      {
+        "command": "git checkout -b <new-branch>",
+        "description": "创建并切换到新分支"
+      },
+      {
+        "command": "git merge <branch>",
+        "description": "合并指定分支到当前分支"
+      },
+      {
+        "command": "git merge --abort",
+        "description": "中止当前合并冲突解决过程"
+      },
+      {
+        "command": "git rebase <branch>",
+        "description": "将当前分支变基到目标分支"
+      },
+      {
+        "command": "git rebase --continue",
+        "description": "继续变基操作"
+      },
+      {
+        "command": "git rebase --abort",
+        "description": "中止变基操作"
+      },
+      {
+        "command": "git log [<options>]",
+        "description": "显示提交历史"
+      },
+      {
+        "command": "git log --oneline",
+        "description": "简洁的单行提交历史"
+      },
+      {
+        "command": "git log --graph",
+        "description": "显示 ASCII 图形化分支历史"
+      },
+      {
+        "command": "git log -p <file>",
+        "description": "显示文件的修改历史"
+      },
+      {
+        "command": "git blame <file>",
+        "description": "逐行显示文件修改作者"
+      },
+      {
+        "command": "git show <object>",
+        "description": "显示各种对象（提交/标签/树等）的详细信息"
+      },
+      {
+        "command": "git remote [-v]",
+        "description": "管理远程仓库（-v 显示详细信息）"
+      },
+      {
+        "command": "git remote add <name> <url>",
+        "description": "添加新的远程仓库"
+      },
+      {
+        "command": "git remote remove <name>",
+        "description": "删除远程仓库"
+      },
+      {
+        "command": "git remote rename <old> <new>",
+        "description": "重命名远程仓库"
+      },
+      {
+        "command": "git fetch <remote>",
+        "description": "从远程仓库下载对象和引用"
+      },
+      {
+        "command": "git pull <remote> <branch>",
+        "description": "获取并立即合并远程分支"
+      },
+      {
+        "command": "git push <remote> <branch>",
+        "description": "推送本地分支到远程仓库"
+      },
+      {
+        "command": "git push --tags",
+        "description": "推送所有标签到远程仓库"
+      },
+      {
+        "command": "git push --force",
+        "description": "强制推送（覆盖远程历史，慎用）"
+      },
+      {
+        "command": "git tag",
+        "description": "列出所有标签"
+      },
+      {
+        "command": "git tag <tagname>",
+        "description": "创建轻量标签"
+      },
+      {
+        "command": "git tag -a <tagname> -m \"<message>\"",
+        "description": "创建带注释的标签"
+      },
+      {
+        "command": "git tag -d <tagname>",
+        "description": "删除本地标签"
+      },
+      {
+        "command": "git stash",
+        "description": "暂存当前工作目录的修改"
+      },
+      {
+        "command": "git stash list",
+        "description": "列出所有暂存条目"
+      },
+      {
+        "command": "git stash pop",
+        "description": "恢复最近暂存的内容"
+      },
+      {
+        "command": "git stash drop",
+        "description": "删除最近暂存的内容"
+      },
+      {
+        "command": "git cherry-pick <commit>",
+        "description": "应用指定提交到当前分支"
+      },
+      {
+        "command": "git bisect start",
+        "description": "开始二分查找"
+      },
+      {
+        "command": "git bisect good <commit>",
+        "description": "标记为好的提交"
+      },
+      {
+        "command": "git bisect bad <commit>",
+        "description": "标记为坏的提交"
+      },
+      {
+        "command": "git bisect reset",
+        "description": "重置二分查找状态"
+      },
+      {
+        "command": "git worktree add <path> <branch>",
+        "description": "添加新的工作树"
+      },
+      {
+        "command": "git worktree list",
+        "description": "列出所有工作树"
+      },
+      {
+        "command": "git worktree remove <path>",
+        "description": "移除工作树"
+      },
+      {
+        "command": "git submodule add <repo> <path>",
+        "description": "添加子模块"
+      },
+      {
+        "command": "git submodule update --init",
+        "description": "初始化和更新子模块"
+      },
+      {
+        "command": "git gc",
+        "description": "运行垃圾回收"
+      },
+      {
+        "command": "git fsck",
+        "description": "验证对象数据库的完整性"
+      },
+      {
+        "command": "git reflog",
+        "description": "显示引用日志"
+      },
+      {
+        "command": "git revert <commit>",
+        "description": "创建撤销指定提交的新提交"
+      },
+      {
+        "command": "git clean -fd",
+        "description": "删除未跟踪的文件和目录"
+      },
+      {
+        "command": "git shortlog",
+        "description": "汇总提交历史"
+      },
+      {
+        "command": "git describe",
+        "description": "显示最近标签"
+      },
+      {
+        "command": "git archive",
+        "description": "创建项目归档文件"
+      },
+      {
+        "command": "git bundle",
+        "description": "通过文件移动仓库数据"
+      },
+      {
+        "command": "git config --global <key> <value>",
+        "description": "设置全局配置"
+      },
+      {
+        "command": "git config --list",
+        "description": "列出所有配置"
+      },
+      {
+        "command": "git help <command>",
+        "description": "显示命令帮助"
+      },
+      {
+        "command": "git gui",
+        "description": "启动图形界面"
+      },
+      {
+        "command": "gitk",
+        "description": "启动提交历史浏览器"
+      },
+      {
+        "command": "git instaweb",
+        "description": "启动临时网页界面"
+      },
+      {
+        "command": "git svn",
+        "description": "与 Subversion 仓库交互"
+      },
+      {
+        "command": "git filter-branch",
+        "description": "重写分支历史（危险操作）"
+      },
+      {
+        "command": "git replace",
+        "description": "创建替换引用"
+      },
+      {
+        "command": "git notes",
+        "description": "添加或查看提交注释"
+      },
+      {
+        "command": "git request-pull",
+        "description": "生成拉取请求摘要"
+      },
+      {
+        "command": "git count-objects",
+        "description": "统计对象数量"
+      },
+      {
+        "command": "git verify-commit",
+        "description": "验证提交的 GPG 签名"
+      },
+      {
+        "command": "git verify-tag",
+        "description": "验证标签的 GPG 签名"
+      },
+      {
+        "command": "git maintenance",
+        "description": "仓库维护命令"
+      },
+      {
+        "command": "git bugreport",
+        "description": "收集系统信息用于错误报告"
+      },
+      {
+        "command": "git range-diff",
+        "description": "比较两个提交范围"
+      },
+      {
+        "command": "git sparse-checkout",
+        "description": "管理稀疏检出模式"
+      },
+      {
+        "command": "git switch <branch>",
+        "description": "切换分支（Git 2.23+ 推荐）"
+      },
+      {
+        "command": "git restore <file>",
+        "description": "恢复工作区文件（Git 2.23+ 推荐）"
+      },
+      {
+        "command": "git scalar",
+        "description": "管理大型仓库（Git 扩展）"
+      }
+    ]
+  },
+  {
+    "keyword": "html",
+    "config": {
+      "copy": "tag",
+      "value": "tag",
+      "view": "description"
+    },
+    "list": [
+      {
+        "tag": "<!--...-->",
+        "description": "定义注释"
+      },
+      {
+        "tag": "<!DOCTYPE>",
+        "description": "定义文档类型"
+      },
+      {
+        "tag": "<a>",
+        "description": "定义超链接"
+      },
+      {
+        "tag": "<abbr>",
+        "description": "定义缩写"
+      },
+      {
+        "tag": "<acronym>",
+        "description": "HTML5不再支持，定义首字母缩写"
+      },
+      {
+        "tag": "<address>",
+        "description": "定义文档作者或拥有者的联系信息"
+      },
+      {
+        "tag": "<applet>",
+        "description": "HTML5不再支持，定义嵌入的applet"
+      },
+      {
+        "tag": "<area>",
+        "description": "定义图像映射内部的区域"
+      },
+      {
+        "tag": "<article>",
+        "description": "定义文章"
+      },
+      {
+        "tag": "<aside>",
+        "description": "定义页面内容之外的内容"
+      },
+      {
+        "tag": "<audio>",
+        "description": "定义声音内容"
+      },
+      {
+        "tag": "<b>",
+        "description": "定义粗体文本"
+      },
+      {
+        "tag": "<base>",
+        "description": "定义页面中所有链接的默认地址或默认目标"
+      },
+      {
+        "tag": "<basefont>",
+        "description": "HTML5不再支持，定义页面中文本的默认字体、颜色或尺寸"
+      },
+      {
+        "tag": "<bdi>",
+        "description": "定义文本的文本方向，使其脱离其周围文本的方向设置"
+      },
+      {
+        "tag": "<bdo>",
+        "description": "定义文字方向"
+      },
+      {
+        "tag": "<big>",
+        "description": "HTML5不再支持，定义大号文本"
+      },
+      {
+        "tag": "<blockquote>",
+        "description": "定义长的引用"
+      },
+      {
+        "tag": "<body>",
+        "description": "定义文档的主体"
+      },
+      {
+        "tag": "<br>",
+        "description": "定义简单的折行"
+      },
+      {
+        "tag": "<button>",
+        "description": "定义按钮"
+      },
+      {
+        "tag": "<canvas>",
+        "description": "定义图形"
+      },
+      {
+        "tag": "<caption>",
+        "description": "定义表格标题"
+      },
+      {
+        "tag": "<center>",
+        "description": "HTML5不再支持，定义居中文本"
+      },
+      {
+        "tag": "<cite>",
+        "description": "定义引用"
+      },
+      {
+        "tag": "<code>",
+        "description": "定义计算机代码文本"
+      },
+      {
+        "tag": "<col>",
+        "description": "定义表格中一个或多个列的属性值"
+      },
+      {
+        "tag": "<colgroup>",
+        "description": "定义表格中供格式化的列组"
+      },
+      {
+        "tag": "<data>",
+        "description": "定义数据"
+      },
+      {
+        "tag": "<datalist>",
+        "description": "定义下拉列表"
+      },
+      {
+        "tag": "<dd>",
+        "description": "定义定义列表中项目的描述"
+      },
+      {
+        "tag": "<del>",
+        "description": "定义被删除文本"
+      },
+      {
+        "tag": "<details>",
+        "description": "定义元素的细节"
+      },
+      {
+        "tag": "<dfn>",
+        "description": "定义定义项目"
+      },
+      {
+        "tag": "<dialog>",
+        "description": "定义对话框或窗口"
+      },
+      {
+        "tag": "<dir>",
+        "description": "HTML5不再支持，定义目录列表"
+      },
+      {
+        "tag": "<div>",
+        "description": "定义文档中的节"
+      },
+      {
+        "tag": "<dl>",
+        "description": "定义定义列表"
+      },
+      {
+        "tag": "<dt>",
+        "description": "定义定义列表中的项目"
+      },
+      {
+        "tag": "<em>",
+        "description": "定义强调文本"
+      },
+      {
+        "tag": "<embed>",
+        "description": "定义外部交互内容或插件"
+      },
+      {
+        "tag": "<fieldset>",
+        "description": "定义围绕表单中元素的边框"
+      },
+      {
+        "tag": "<figcaption>",
+        "description": "定义figure元素的标题"
+      },
+      {
+        "tag": "<figure>",
+        "description": "定义媒介内容的分组，以及它们的标题"
+      },
+      {
+        "tag": "<font>",
+        "description": "HTML5不再支持，定义文字的字体、尺寸和颜色"
+      },
+      {
+        "tag": "<footer>",
+        "description": "定义section或page的页脚"
+      },
+      {
+        "tag": "<form>",
+        "description": "定义供用户输入的HTML表单"
+      },
+      {
+        "tag": "<frame>",
+        "description": "HTML5不再支持，定义框架集的窗口或框架"
+      },
+      {
+        "tag": "<frameset>",
+        "description": "HTML5不再支持，定义框架集"
+      },
+      {
+        "tag": "<h1> to <h6>",
+        "description": "定义HTML标题"
+      },
+      {
+        "tag": "<head>",
+        "description": "定义关于文档的信息"
+      },
+      {
+        "tag": "<header>",
+        "description": "定义section或page的页眉"
+      },
+      {
+        "tag": "<hr>",
+        "description": "定义水平线"
+      },
+      {
+        "tag": "<html>",
+        "description": "定义HTML文档"
+      },
+      {
+        "tag": "<i>",
+        "description": "定义斜体文本"
+      },
+      {
+        "tag": "<iframe>",
+        "description": "定义内联框架"
+      },
+      {
+        "tag": "<img>",
+        "description": "定义图像"
+      },
+      {
+        "tag": "<input>",
+        "description": "定义输入控件"
+      },
+      {
+        "tag": "<ins>",
+        "description": "定义被插入文本"
+      },
+      {
+        "tag": "<kbd>",
+        "description": "定义键盘文本"
+      },
+      {
+        "tag": "<label>",
+        "description": "定义input元素的标注"
+      },
+      {
+        "tag": "<legend>",
+        "description": "定义fieldset元素的标题"
+      },
+      {
+        "tag": "<li>",
+        "description": "定义列表的项目"
+      },
+      {
+        "tag": "<link>",
+        "description": "定义文档与外部资源的关系"
+      },
+      {
+        "tag": "<main>",
+        "description": "定义文档的主要内容"
+      },
+      {
+        "tag": "<map>",
+        "description": "定义图像映射"
+      },
+      {
+        "tag": "<mark>",
+        "description": "定义有记号的文本"
+      },
+      {
+        "tag": "<meta>",
+        "description": "定义关于HTML文档的元信息"
+      },
+      {
+        "tag": "<meter>",
+        "description": "定义预定义范围内的度量"
+      },
+      {
+        "tag": "<nav>",
+        "description": "定义导航链接"
+      },
+      {
+        "tag": "<noframes>",
+        "description": "HTML5不再支持，定义针对不支持框架的用户的替代内容"
+      },
+      {
+        "tag": "<noscript>",
+        "description": "定义针对不支持客户端脚本的用户的替代内容"
+      },
+      {
+        "tag": "<object>",
+        "description": "定义嵌入的对象"
+      },
+      {
+        "tag": "<ol>",
+        "description": "定义有序列表"
+      },
+      {
+        "tag": "<optgroup>",
+        "description": "定义选择列表中相关选项的组合"
+      },
+      {
+        "tag": "<option>",
+        "description": "定义选择列表中的选项"
+      },
+      {
+        "tag": "<output>",
+        "description": "定义输出的一些类型"
+      },
+      {
+        "tag": "<p>",
+        "description": "定义段落"
+      },
+      {
+        "tag": "<param>",
+        "description": "定义对象的参数"
+      },
+      {
+        "tag": "<picture>",
+        "description": "定义图片资源"
+      },
+      {
+        "tag": "<pre>",
+        "description": "定义预格式文本"
+      },
+      {
+        "tag": "<progress>",
+        "description": "定义任何类型的任务的进度"
+      },
+      {
+        "tag": "<q>",
+        "description": "定义短的引用"
+      },
+      {
+        "tag": "<rp>",
+        "description": "定义不支持ruby元素的浏览器所显示的内容"
+      },
+      {
+        "tag": "<rt>",
+        "description": "定义ruby注释的解释"
+      },
+      {
+        "tag": "<ruby>",
+        "description": "定义ruby注释"
+      },
+      {
+        "tag": "<s>",
+        "description": "定义加删除线的文本"
+      },
+      {
+        "tag": "<samp>",
+        "description": "定义计算机代码样本"
+      },
+      {
+        "tag": "<script>",
+        "description": "定义客户端脚本"
+      },
+      {
+        "tag": "<section>",
+        "description": "定义section"
+      },
+      {
+        "tag": "<select>",
+        "description": "定义选择列表（下拉列表）"
+      },
+      {
+        "tag": "<small>",
+        "description": "定义小号文本"
+      },
+      {
+        "tag": "<source>",
+        "description": "定义媒介源"
+      },
+      {
+        "tag": "<span>",
+        "description": "定义文档中的节"
+      },
+      {
+        "tag": "<strike>",
+        "description": "HTML5不再支持，定义加删除线的文本"
+      },
+      {
+        "tag": "<strong>",
+        "description": "定义强调文本"
+      },
+      {
+        "tag": "<style>",
+        "description": "定义文档的样式信息"
+      },
+      {
+        "tag": "<sub>",
+        "description": "定义下标文本"
+      },
+      {
+        "tag": "<summary>",
+        "description": "定义details元素的可见标题"
+      },
+      {
+        "tag": "<sup>",
+        "description": "定义上标文本"
+      },
+      {
+        "tag": "<svg>",
+        "description": "定义SVG图形的容器"
+      },
+      {
+        "tag": "<table>",
+        "description": "定义表格"
+      },
+      {
+        "tag": "<tbody>",
+        "description": "定义表格的主体"
+      },
+      {
+        "tag": "<td>",
+        "description": "定义表格中的单元"
+      },
+      {
+        "tag": "<template>",
+        "description": "定义模板"
+      },
+      {
+        "tag": "<textarea>",
+        "description": "定义多行的文本输入控件"
+      },
+      {
+        "tag": "<tfoot>",
+        "description": "定义表格的页脚"
+      },
+      {
+        "tag": "<th>",
+        "description": "定义表格中的表头单元格"
+      },
+      {
+        "tag": "<thead>",
+        "description": "定义表格的表头"
+      },
+      {
+        "tag": "<time>",
+        "description": "定义日期/时间"
+      },
+      {
+        "tag": "<title>",
+        "description": "定义文档的标题"
+      },
+      {
+        "tag": "<tr>",
+        "description": "定义表格中的行"
+      },
+      {
+        "tag": "<track>",
+        "description": "定义用在媒体播放器中的文本轨道"
+      },
+      {
+        "tag": "<tt>",
+        "description": "HTML5不再支持，定义打字机文本"
+      },
+      {
+        "tag": "<u>",
+        "description": "定义下划线文本"
+      },
+      {
+        "tag": "<ul>",
+        "description": "定义无序列表"
+      },
+      {
+        "tag": "<var>",
+        "description": "定义变量"
+      },
+      {
+        "tag": "<video>",
+        "description": "定义视频"
+      },
+      {
+        "tag": "<wbr>",
+        "description": "定义可能的换行符"
+      }
+    ]
+  }
+]
