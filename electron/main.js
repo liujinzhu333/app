@@ -1,7 +1,7 @@
 /** 热更新 */
 try {
   require('electron-reloader')(module, {
-    debug: true,
+    debug: false,
     watchRenderer: true
   });
 } catch (_) { console.log('热更新已启用'); }
@@ -16,16 +16,16 @@ process.on('uncaughtException', (error) => {
     { flag: 'a' }
   )
 })
+
 const { app, BrowserWindow, ipcMain, Menu, Tray } = require('electron')
 
 const path = require('path')
 const fs = require('fs')
-const WindowManager = require('./src/windowManager')
 const { renderWindow } = require('./config/menu')
 const { registerIpcHandlers } = require('./src/ipcHandlers')
+require('./src/global')
 
 // 窗口管理器实例
-const windowManager = new WindowManager()
 let isQuitting = false;
 
 // 创建窗口
@@ -37,24 +37,10 @@ const createWindow = () => {
     console.log('当前工作目录:', process.cwd())
     console.log('__dirname:', __dirname)
   }
+
   // 创建主窗口
-  const mainWindow = windowManager.createWindow(renderWindow('main'))
-  // const mainWindow = windowManager.createWindow({
-  //   id: 'main',
-  //   title: 'Electron多窗口管理系统',
-  //   width: 1000,
-  //   height: 700,
-  //   minWidth: 800,
-  //   minHeight: 600,
-  //   show: false,
-  //   webPreferences: {
-  //     experimentalFeatures: true,
-  //     preload: path.join(__dirname, 'preload.js'),
-  //     // 安全设置
-  //     nodeIntegration: false,
-  //     contextIsolation: true,
-  //   }
-  // });
+  const mainWindow = global.windowManager.createWindow(renderWindow('main'))
+
   // 加载主窗口内容
   mainWindow.loadFile('./electron/index.html');
   
@@ -73,8 +59,6 @@ const createWindow = () => {
     }
     return true;
   });
-
-  // new TrayManager(windowManager)
 }
 // 应用准备就绪创建窗口
 app.whenReady().then(() => {
@@ -82,7 +66,8 @@ app.whenReady().then(() => {
   // 创建主窗口
   createWindow()
   // 注册所有 IPC 处理程序
-  registerIpcHandlers(windowManager)
+  global.tray.init()
+  registerIpcHandlers()
   // 开发工具
   if (process.env.NODE_ENV === 'development') {
     mainWindow.webContents.openDevTools()

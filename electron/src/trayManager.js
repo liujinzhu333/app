@@ -1,12 +1,8 @@
-// src/trayManager.js
 // 托盘管理器
 const { app, Tray, Menu, nativeTheme, screen, nativeImage } = require('electron');
 const path = require('path');
 const os = require('os');
-const { windowConfig } = require('../config/menu')
-const {
-  openView
-} = require('./command')
+const { trayMenuConfig } = require('../config/menu')
 
 class SystemState {
   constructor() {
@@ -138,22 +134,19 @@ class SystemState {
 }
 
 class TrayManager {
-  constructor(windowManager) {
-    this.windowManager = windowManager
+  constructor() {
+    this.windowManager = global.windowManager
     this.mainWindow = windowManager.getWindow('main');
     this.tray = null;
-    this.systemState = new SystemState();
+    this.systemState = null
     this.debugMode = false;
-    
-    app.whenReady().then(() => {
-      this.init();
-      this.setupEventListeners();
-    });
   }
   
   init() {
     // 创建托盘实例
     this.tray = new Tray(this.getPlaceholderIcon());
+    this.systemState = new SystemState();
+    
     
     // 设置默认图标
     this.updateTrayIcon();
@@ -166,6 +159,7 @@ class TrayManager {
     
     // 设置提示文本
     this.tray.setToolTip(app.name || 'Electron 应用');
+    this.setupEventListeners()
   }
   
   setupEventListeners() {
@@ -357,11 +351,7 @@ class TrayManager {
       },
       {
         label: '我的应用',
-        click: () => {
-          openView()
-          // 启动页面
-          this.windowManager.openWindow('app')
-        }
+        click: global.app.toggle
       },
       { type: 'separator' },
       {
@@ -429,7 +419,7 @@ class TrayManager {
     ];
     
     try {
-      const contextMenu = Menu.buildFromTemplate(menuTemplate);
+      const contextMenu = Menu.buildFromTemplate(trayMenuConfig);
       this.tray.setContextMenu(contextMenu);
     } catch (error) {
       console.error('创建托盘菜单失败:', error);

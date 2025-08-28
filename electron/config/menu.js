@@ -93,6 +93,7 @@ const renderWindowConfig = {
     title: '我的应用',
     width: 300,
     height: 500,
+    right: 0, // 右边界
     alwaysOnTop: true, 
     load: {
       type: 'url',
@@ -162,6 +163,18 @@ const windowConfig = {
   } 
 }
 const trayMenuConfig = [
+  {
+    label: '我的应用',
+    click: () => global.app.toggle()
+  },
+  { type: 'separator' },
+  {
+    label: '退出',
+    click: () => {
+      global.app.close()
+      app.quit()
+    }
+  }
   // {
   //   label: '应用状态',
   //   submenu: [

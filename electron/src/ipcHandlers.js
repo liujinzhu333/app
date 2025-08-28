@@ -1,8 +1,6 @@
-// electron/ipcHandlers.js
 // IPC 集中处理
 const { ipcMain, BrowserWindow } = require('electron')
 const dbService = require('./dbService') // 数据库服务
-// const windowManager = require('./windowManager') // 窗口管理
 // const trayManager = require('./trayManager') // 托盘管理
 // const WindowManager = require('./windowManager')
 const TrayManager = require('./trayManager')
@@ -10,10 +8,10 @@ const fileSystem = require('./fileSystem') // 文件系统操作
 const appUpdater = require('../appUpdater') // 应用更新
 
 // 注册所有 IPC 处理程序
-function registerIpcHandlers(windowManager) {
+function registerIpcHandlers() {
+  const windowManager = global.windowManager
+  const trayManager = global.tray
   // 初始化管理器
-  // const windowManager = new WindowManager()
-  const trayManager = new TrayManager(windowManager)
   // ======================
   // 数据库相关处理程序
   // ======================
