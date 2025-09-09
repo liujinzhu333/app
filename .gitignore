@@ -33,3 +33,5 @@ pass
 view/.vscode/extensions.json
 view/.vscode/extensions.json
 electron/mini.html
+
+out

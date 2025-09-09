@@ -1,0 +1,275 @@
+// CodeEditor.styles.scss
+.code-editor-container {
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: #2c3e50;
+  color: white;
+  border-bottom: 1px solid #34495e;
+}
+
+.toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.toolbar-right {
+  display: flex;
+  gap: 12px;
+}
+
+.language-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-selector label {
+  font-weight: 600;
+}
+
+.language-selector select {
+  background: #34495e;
+  color: white;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.3s;
+  
+  &:hover {
+    background: #3d566e;
+  }
+}
+
+.btn {
+  background: #3498db;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  }
+  
+  &.copy {
+    background: #2ecc71;
+  }
+  
+  &.reset {
+    background: #e74c3c;
+  }
+  
+  &.toggle-preview {
+    background: #9b59b6;
+  }
+}
+
+.editor-wrapper {
+  flex: 1;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  background: #011627;
+}
+
+.editor-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+}
+
+.line-numbers {
+  width: 40px;
+  padding: 20px 5px;
+  text-align: right;
+  background: #0d1b2a;
+  color: #4a5568;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow: hidden;
+  user-select: none;
+}
+
+.editor-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.editor {
+  flex: 1;
+  padding: 20px;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  tab-size: 4;
+  border: none;
+  outline: none;
+  resize: none;
+  background: #011627;
+  color: #d6deeb;
+  overflow: auto;
+  
+  &:focus {
+    outline: none;
+  }
+}
+
+.preview {
+  height: 100%;
+  padding: 20px;
+  overflow: auto;
+  background: #011627;
+  color: #d6deeb;
+  font-family: 'Fira Code', 'Consolas', monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  
+  code {
+    display: block;
+  }
+}
+
+.split-view {
+  display: flex;
+  height: 100%;
+  width: 100%;
+}
+
+.preview-container {
+  height: 100%;
+}
+
+.split-view .editor-container {
+  border-right: 2px solid #34495e;
+}
+
+.splitter {
+  width: 10px;
+  background: #34495e;
+  cursor: col-resize;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  position: relative;
+  z-index: 10;
+  
+  &:hover {
+    background: #3d566e;
+  }
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #2ecc71;
+  color: white;
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(120%);
+  transition: transform 0.4s ease;
+  z-index: 1000;
+  
+  &.show {
+    transform: translateX(0);
+  }
+}
+
+.footer {
+  text-align: center;
+  padding: 20px;
+  background: #2c3e50;
+  color: #ecf0f1;
+  font-size: 0.9rem;
+}
+
+.preview-hidden {
+  .preview-container {
+    display: none;
+  }
+  
+  .splitter {
+    display: none;
+  }
+  
+  .editor-container {
+    width: 100% !important;
+    border-right: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .code-editor-container {
+    height: auto;
+    min-height: 500px;
+  }
+  
+  .split-view {
+    flex-direction: column;
+  }
+  
+  .split-view .editor-container {
+    border-right: none;
+    border-bottom: 2px solid #34495e;
+    height: 50%;
+  }
+  
+  .splitter {
+    width: 100%;
+    height: 10px;
+    cursor: row-resize;
+  }
+  
+  .preview-container {
+    height: 50%;
+  }
+  
+  .toolbar {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .toolbar-left, .toolbar-right {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .line-numbers {
+    padding: 20px 3px;
+    width: 30px;
+  }
+}

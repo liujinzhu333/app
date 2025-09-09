@@ -390,20 +390,6 @@ class TrayManager {
         label: '打开小窗口1',
         click: () => {
           this.windowManager.openWindow('mini')
-          // if(this.windowManager.getWindow('mini')) {
-          //   const miniWin = this.windowManager.getWindow('mini')
-          //   if (miniWin.isVisible()) {
-          //     miniWin.hide()
-          //   } else {
-          //     miniWin.show();
-          //     miniWin.focus();
-          //   }
-          // } else {
-          //   this.windowManager.createWindow(windowConfig.miniWindow())
-          //   const miniWin = this.windowManager.getWindow('mini')
-          //   miniWin.show();
-          //   miniWin.focus();
-          // }
         }
       },
       {

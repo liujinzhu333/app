@@ -317,40 +317,7 @@
 
   <script>
     // 数据表结构
-    const todos = [
-      {
-        id: 1,
-        tag: 'work',
-        status: 'pending',
-        title: '整理项目结构',
-        content: '分类整理App项目',
-        time: '2023-08-15 14:30'
-      },
-      {
-        id: 2,
-        tag: 'study',
-        status: 'in-progress',
-        title: '启动前端项目',
-        content: '本地启动页面',
-        time: '2023-08-16 10:00'
-      },
-      {
-        id: 3,
-        tag: 'health',
-        status: 'pending',
-        title: '喝水、坐姿',
-        content: '喝充足的水，健康坐姿',
-        time: '2023-08-17 18:00'
-      },
-      {
-        id: 4,
-        tag: 'personal',
-        status: 'completed',
-        title: '生活计划',
-        content: '指定计划📅',
-        time: '2023-08-14 16:45'
-      }
-    ];
+    let todos = [];
 
     // 标签映射
     const tagMap = {
@@ -557,30 +524,51 @@
           const todoItem = this.closest('.todo-item');
           const todoId = parseInt(todoItem.dataset.id);
 
-          // 从数据中删除
-          const index = todos.findIndex(t => t.id === todoId);
-          if (index !== -1) {
-            todos.splice(index, 1);
-            renderTodos();
-          }
+          deleteItem(todoId)
+          // // 从数据中删除
+          // const index = todos.findIndex(t => t.id === todoId);
+          // if (index !== -1) {
+          //   todos.splice(index, 1);
+          //   renderTodos();
+          // }
         });
       });
     }
 
+    async function getList(){
+      const res = await window.api.getList({table: 'todos'})
+      todos = res
+      renderTodos();
+    }
+    async function deleteItem(id) {
+      const res = await window.api.deleteItem({
+        table: 'todos',
+        id,
+      })
+      getList();
+    }
+    getList()
     // 添加新待办事项
-    addBtn.addEventListener('click', function () {
-      const newId = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;
+    addBtn.addEventListener('click', async function () {
+      // const newId = todos.length > 0 ? Math.max(...todos.map(t => t.id)) + 1 : 1;
 
-      todos.unshift({
-        id: newId,
+      // todos.unshift({
+      //   id: newId,
+      //   tag: 'work',
+      //   status: 'pending',
+      //   title: '新待办事项',
+      //   content: '点击编辑内容',
+      //   time: getCurrentTime()
+      // });
+      const res = await window.api.createItem({
         tag: 'work',
         status: 'pending',
-        title: '新待办事项',
-        content: '点击编辑内容',
-        time: getCurrentTime()
-      });
+        title: '测试',
+        content: '分类整理App项目',
+        created_at: getCurrentTime(),
+      })
 
-      renderTodos();
+      getList();
     });
 
     // 筛选器变更
@@ -605,8 +593,7 @@
       });
     });
 
-    // 初始渲染
-    renderTodos();
+    
   </script>
 </body>
 

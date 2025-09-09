@@ -2,6 +2,16 @@
 // electron/preload.js
 const { contextBridge, ipcRenderer } = require('electron')
 
+// 安全暴露 global
+contextBridge.exposeInMainWorld('global', {
+  getTimers: () => ipcRenderer.invoke('global:timers'),
+  global: () => global,
+  ping: () => ipcRenderer.invoke('ping')
+})
+contextBridge.exposeInMainWorld('api', {
+  getTodo: () => ipcRenderer.invoke('todoList'),
+  ping: () => ipcRenderer.invoke('ping')
+})
 // contextBridge.exposeInMainWorld('versions', {
 //   node: () => process.versions.node,
 //   chrome: () => process.versions.chrome,

@@ -1,14 +1,44 @@
 // IPC 集中处理
 const { ipcMain, BrowserWindow } = require('electron')
-const dbService = require('./dbService') // 数据库服务
+const dbService = require('../db/dbService') // 数据库服务
 // const trayManager = require('./trayManager') // 托盘管理
 // const WindowManager = require('./windowManager')
-const TrayManager = require('./trayManager')
+const TrayManager = require('../managers/trayManager')
 const fileSystem = require('./fileSystem') // 文件系统操作
 const appUpdater = require('../appUpdater') // 应用更新
+const {init} = require('../ipcHandler/base')
 
+function safeStringify(obj, indent = 2) {
+  const cache = new Set();
+  return JSON.stringify(obj, (key, value) => {
+    if (typeof value === 'object' && value !== null) {
+      if (cache.has(value)) {
+        // 遇到循环引用，返回占位符
+        return '[Circular]';
+      }
+      cache.add(value);
+    }
+    // 过滤掉不希望序列化的属性
+    if (key === 'd') {
+      return undefined;
+    }
+    return value;
+  }, indent);
+}
 // 注册所有 IPC 处理程序
 function registerIpcHandlers() {
+  init()
+  
+  // ======================
+  // 全局变量
+  // ======================
+  ipcMain.handle('ping', async (event) => {
+    return 'pong'
+  })
+  ipcMain.handle('global:timers', async (event) => {
+    return JSON.parse(JSON.stringify(global.timers.timers, (key, value) => (key === 'timer' ? undefined : value)))
+  })
+
   const windowManager = global.windowManager
   const trayManager = global.tray
   // 初始化管理器

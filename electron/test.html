@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    .sprite {
+      width: 50px;
+      height: 50px;
+      background-size: 500px 1000px;
+      background-image: url('./assets/spritesheet_enemies.png');
+      background-repeat: no-repeat;
+    }
+    .a {
+      background-position: -70px -80px;
+    }
+
+    /* 不同动画状态 */
+    .idle { animation: idle 1s steps(3) infinite; }
+    .walk { animation: walk 0.8s steps(6) infinite; }
+
+    @keyframes idle {
+      from { background-position: -70px -280px; }
+      to { background-position: -70px -80px; }
+    }
+
+    @keyframes walk {
+      from { background-position: 0 -32px; }
+      to { background-position: -192px -32px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- <img src="./assets/spritesheet_enemies.png"/> -->
+  <div id="pet" class="sprite idle"></div>
+  <script>
+    var timers = {}
+    function setTimer(id, { minutes, callback }) {
+      // 清除已存在的同名定时器，防止重复设置
+      if (timers[id]) {
+        clearTimeout(timers[id]);
+      }
+      // 将秒转换为毫秒
+      const milliseconds = minutes * 1000;
+      const timer = setTimeout(() => {
+        callback()
+      }, milliseconds)
+      timers[id] = timer
+    }
+    let i = 0
+    console.log(333)
+    const a = () => {
+      setTimer('ce', {
+      minutes: 1,
+      callback: () => {
+        i++;
+        console.log(333, i)
+        a()
+      }
+    })
+    }
+    a()
+
+  </script>
+</body>
+</html>

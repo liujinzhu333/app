@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>定时任务管理</title>
+</head>
+<body>
+  <table border="1">
+    <tr>
+      <th>任务id</th>
+      <th>间隔（分钟）</th>
+      <th>建立时间</th>
+    </tr>
+    <tbody id="tableBody">
+      <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <script>
+    (async function init() {
+      // const globalTimers = await window.global.globalTimers
+      const timers = await window.global.getTimers()
+      let list = ''
+      Object.values(timers).forEach(item => {
+        list += `
+        <tr>
+          <td>${item.id}</td>
+          <td>${item.minutes}</td>
+          <td>${item.time}</td>
+        </tr>
+        `
+      })
+      console.log(timers)
+      document.getElementById('tableBody').innerHTML = list
+    })()
+  </script>
+</body>
+</html>

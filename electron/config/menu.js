@@ -2,6 +2,7 @@
 const { app, Tray, Menu, nativeTheme, screen, nativeImage } = require('electron')
 const path = require('path')
 
+// 内置窗口
 const renderWindowConfig = {
   main: {
     title: 'Electron多窗口管理系统',
@@ -74,6 +75,16 @@ const renderWindowConfig = {
       url: 'knowledge.html',
     }
   },
+  notification: {
+    title: '定时任务管理',
+    width: 500,
+    height: 300,
+    alwaysOnTop: true,
+    load: {
+      type: 'file',
+      url: './pages/notification.html',
+    }
+  },
   todo: {
     title: '待办',
     width: 300,
@@ -100,21 +111,6 @@ const renderWindowConfig = {
       url: 'http://localhost:5173/',
     }
   }
-}
-
-function renderWindow(key) {
-  let option = renderWindowConfig[key]
-  // 按右下定位
-  if (option.right !== undefined || option.bottom !== undefined) {
-    // 获取主显示器信息
-    const primaryDisplay = screen.getPrimaryDisplay()
-    // const { width, height } = primaryDisplay.workArea
-    const { width, height } = primaryDisplay.bounds; // 使用整个显示器宽度，而不是 workArea
-    if (option.right !== undefined) option.x = width - option.width - option.right
-    if (option.bottom !== undefined ) option.y = height - option.height - option.bottom
-  }
-  option.id = key
-  return option
 }
 
 const windowConfig = {
@@ -169,6 +165,43 @@ const trayMenuConfig = [
   },
   { type: 'separator' },
   {
+    label: '提示任务',
+    submenu: [
+      {
+        label: '管理提示任务',
+        enabled: true,
+        click: () => {
+          global.windowManager.openWindow('notification')
+        }
+      }
+    ],
+  },
+  {
+    label: '桌面精灵',
+    submenu: [
+      {
+        label: '打开',
+        enabled: true,
+        click: () => {
+          global.windowManager.openWindow('sprite')
+        }
+      }
+    ],
+  },
+  {
+    label: 'todo',
+    click: () => {
+      global.windowManager.openWindow('todo')
+    },
+  },
+  { type: 'separator' },
+  {
+    label: '应用详情',
+    click: () => {
+      global.windowManager.openWindow('config')
+    },
+  },
+  {
     label: '退出',
     click: () => {
       global.app.close()
@@ -222,7 +255,6 @@ const trayMenuConfig = [
 ]
 
 module.exports = {
-  renderWindow,
   windowConfig,
   trayMenuConfig
 }

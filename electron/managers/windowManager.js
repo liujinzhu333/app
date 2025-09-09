@@ -1,11 +1,12 @@
 // 窗口管理器
 const { BrowserWindow, app } = require('electron');
 const path = require('path');
-const { renderWindow } = require('../config/menu')
+const { renderWindow } = require('../config/windowConfig')
 
 class WindowManager {
   constructor() {
     this.windows = new Map(); // 存储窗口实例
+    this.isQuitting = false // 是否退出清空窗口
     this.windowTypes = {
       dashboard: { title: '系统仪表盘', icon: '📊' },
       settings: { title: '应用设置', icon: '⚙️' },
@@ -16,7 +17,6 @@ class WindowManager {
     //   this.handleWindowCreated(window)
     // })
   }
-
   /**
    * 创建新窗口
    * @param {Object} options 窗口选项
@@ -37,7 +37,7 @@ class WindowManager {
         nodeIntegration: false,
         contextIsolation: true,
         sandbox: true,
-        preload: path.join(__dirname, 'preload.js')
+        preload: path.join(__dirname, '..', 'src', 'preload.js')
       },
       ...options,
       winId: id,
@@ -79,7 +79,7 @@ class WindowManager {
     // } else 
     if (options.load) {
       if(options.load.type === 'file') {
-        win.loadFile(`./electron/${options.load.url}`);
+        win.loadFile(`./electron/pages/${options.load.url}`);
       } else if (options.load.type === 'url') {
         win.loadURL(options.load.url);
       }

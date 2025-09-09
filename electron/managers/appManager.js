@@ -1,7 +1,7 @@
 // vue应用管理
 const {
   openView
-} = require('./command')
+} = require('../src/command')
 
 class AppManager {
   constructor() {
